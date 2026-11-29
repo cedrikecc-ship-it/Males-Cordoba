@@ -1,3 +1,4 @@
+
 /* Resguardo Indígena de Males - Contenido PROVISIONAL de las secciones
  *
  * Todo lo que hay aquí es texto de ejemplo, no información cultural real.
@@ -18,6 +19,7 @@ window.CONTENIDO_PROVISIONAL = {
             { titulo: 'Elemento de ejemplo 2', texto: 'Texto provisional. Aquí irá la descripción cuando se cuente con información validada.', imagen: '', orden: 2, publicado: true }
         ]
     },
+
     comidas: {
         titulo: 'Comidas',
         descripcion: 'Contenido provisional: aquí se presentarán las comidas del Resguardo.',
@@ -27,6 +29,7 @@ window.CONTENIDO_PROVISIONAL = {
             { titulo: 'Preparación de ejemplo 2', texto: 'Texto provisional. Aquí irá la descripción cuando se cuente con información validada.', imagen: '', orden: 2, publicado: true }
         ]
     },
+
     lugares: {
         titulo: 'Lugares',
         descripcion: 'Contenido provisional: aquí se presentarán los lugares del Resguardo.',
@@ -36,6 +39,7 @@ window.CONTENIDO_PROVISIONAL = {
             { titulo: 'Lugar de ejemplo 2', texto: 'Texto provisional. Aquí irá la descripción cuando se cuente con información validada.', imagen: '', orden: 2, publicado: true }
         ]
     },
+
     tradiciones: {
         titulo: 'Tradiciones',
         descripcion: 'Contenido provisional: aquí se presentarán las tradiciones del Resguardo.',
@@ -45,6 +49,7 @@ window.CONTENIDO_PROVISIONAL = {
             { titulo: 'Tradición de ejemplo 2', texto: 'Texto provisional. Aquí irá la descripción cuando se cuente con información validada.', imagen: '', orden: 2, publicado: true }
         ]
     },
+
     historia: {
         titulo: 'Historia',
         descripcion: 'Contenido provisional: aquí se presentará la historia del Resguardo.',
@@ -54,15 +59,29 @@ window.CONTENIDO_PROVISIONAL = {
             { titulo: 'Apartado de ejemplo 2', texto: 'Texto provisional. Aquí irá la descripción cuando se cuente con información validada.', imagen: '', orden: 2, publicado: true }
         ]
     },
+
     galeria: {
         titulo: 'Galería',
         descripcion: 'Contenido provisional: aquí se mostrarán fotografías y videos autorizados.',
         provisional: true,
         elementos: [
-            { titulo: 'Fotografía de ejemplo 1', texto: 'Espacio provisional para una fotografía autorizada.', imagen: '', orden: 1, publicado: true },
-            { titulo: 'Fotografía de ejemplo 2', texto: 'Espacio provisional para una fotografía autorizada.', imagen: '', orden: 2, publicado: true }
+            {
+                titulo: 'Imagen temporal de prueba',
+                texto: 'Esta imagen se utiliza únicamente para comprobar la función de ampliación de fotografías.',
+                imagen: 'img/portada.png',
+                orden: 1,
+                publicado: true
+            },
+            {
+                titulo: 'Fotografía pendiente',
+                texto: 'Este espacio se utilizará cuando se incorporen fotografías autorizadas.',
+                imagen: '',
+                orden: 2,
+                publicado: true
+            }
         ]
     },
+
     eventos: {
         titulo: 'Eventos',
         descripcion: 'Contenido provisional: aquí se publicarán los eventos del Resguardo.',
