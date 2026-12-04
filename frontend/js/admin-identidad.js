@@ -1,16 +1,24 @@
 /* Cultural Males - Módulo "Identidad y portada" del panel administrativo
  *
- * QUÉ ES REAL HOY: formulario, validación, selección de imágenes y vista previa.
- * QUÉ NO ES REAL: NO se guarda nada. Las imágenes elegidas solo existen como vista
- * previa temporal en este navegador (direcciones blob:), no se suben a ningún servidor
- * y la página pública no cambia. La persistencia real llegará con el backend
- * (ver enviarAlBackend más abajo).
+ * QUÉ ES REAL HOY: formulario, validación, vista previa y GUARDADO LOCAL: los textos van a
+ * localStorage y las imágenes a IndexedDB (js/almacen.js), y la página pública los lee de ahí.
+ * LÍMITE: eso vive solo en ESTE navegador. No es un servidor: otros visitantes y otros
+ * dispositivos no ven los cambios. Con el backend solo habrá que reemplazar persistir().
  */
 (function () {
     'use strict';
 
     var form = document.getElementById('adm-id-form');
     if (!form) return;
+
+    var ALMACEN = window.CulturalAlmacen;
+    if (!ALMACEN) {
+        var aviso = document.getElementById('adm-id-message');
+        aviso.className = 'adm-alert adm-alert--error';
+        aviso.textContent = 'Falta cargar js/almacen.js: sin él no se pueden guardar los cambios.';
+        aviso.hidden = false;
+        return;
+    }
 
     // Valores actuales de la página pública (copiados de frontend/index.html).
     // Cuando exista el backend, se leerán de la API en lugar de estar aquí.
@@ -308,13 +316,49 @@
         };
     }
 
-    /* PERSISTENCIA PENDIENTE (siguiente etapa).
-     * Aquí irá la petición al backend, por ejemplo PUT /api/identidad con un FormData
-     * (textos + archivos). Hoy no existe ninguna API ni almacenamiento, así que esta
-     * función NO guarda nada y siempre responde "sin backend". Cuando exista, bastará con
-     * que devuelva { ok: true } y la pantalla mostrará el mensaje de éxito. */
-    function enviarAlBackend(datos) { // eslint-disable-line no-unused-vars
-        return Promise.resolve({ ok: false, motivo: 'sin-backend' });
+    /* PERSISTENCIA TEMPORAL: guarda en este navegador (textos en localStorage, imágenes en
+     * IndexedDB). Cuando exista el backend, sustituir el cuerpo por la petición a la API
+     * (por ejemplo PUT /api/identidad con un FormData); debe seguir devolviendo { ok }. */
+    function persistir(datos) {
+        var tareas = [];
+        ['logo', 'portada'].forEach(function (tipo) {
+            if (datos[tipo]) tareas.push(ALMACEN.guardarImagen(tipo, datos[tipo]));
+        });
+        return Promise.all(tareas)
+            .then(function () {
+                var config = ALMACEN.leer('identidad', {});
+                config.titulo = datos.titulo;
+                config.texto = datos.texto;
+                config.boton = datos.boton;
+                if (datos.logo) config.logo = true;
+                if (datos.portada) config.portada = true;
+                return { ok: ALMACEN.escribir('identidad', config) };
+            })
+            .catch(function () { return { ok: false }; });
+    }
+
+    // Tras guardar, lo guardado pasa a ser "lo actual" y se limpian las imágenes nuevas pendientes
+    function confirmarGuardado(datos) {
+        CLAVES.forEach(function (clave) { ACTUALES[clave] = datos[clave]; });
+        return Promise.all(['logo', 'portada'].map(function (tipo) {
+            if (!datos[tipo]) return null;
+            return ALMACEN.urlImagen(tipo).then(function (url) {
+                if (!url) return;
+                if (/^blob:/.test(ACTUALES[tipo])) URL.revokeObjectURL(ACTUALES[tipo]);
+                ACTUALES[tipo] = url;
+            });
+        })).then(restablecer);
+    }
+
+    // Al abrir el panel, "lo actual" es lo guardado en este navegador (si existe)
+    function cargarGuardados() {
+        var config = ALMACEN.leer('identidad', null);
+        if (!config) return Promise.resolve();
+        CLAVES.forEach(function (clave) { if (config[clave]) ACTUALES[clave] = config[clave]; });
+        return Promise.all(['logo', 'portada'].map(function (tipo) {
+            if (!config[tipo]) return null;
+            return ALMACEN.urlImagen(tipo).then(function (url) { if (url) ACTUALES[tipo] = url; });
+        })).catch(function () { /* sin imágenes guardadas: se usan las de fábrica */ });
     }
 
     var botonGuardar = $('adm-id-save');
@@ -326,18 +370,19 @@
             return;
         }
 
+        var datos = reunirDatos();
         botonGuardar.disabled = true;
-        mostrarMensaje('info', 'Enviando…');
+        mostrarMensaje('info', 'Guardando…');
 
-        enviarAlBackend(reunirDatos())
+        persistir(datos)
             .then(function (respuesta) {
-                if (respuesta.ok) {
-                    mostrarMensaje('ok', 'Cambios guardados correctamente.');
-                } else if (respuesta.motivo === 'sin-backend') {
-                    mostrarMensaje('warn', 'Los datos son válidos, pero NO se guardaron: el servidor todavía no está conectado. Lo que ves aquí solo existe en esta pantalla y se perderá al recargar. La página pública no ha cambiado.');
-                } else {
-                    mostrarMensaje('error', 'No se pudieron guardar los cambios. Inténtalo de nuevo.');
+                if (!respuesta.ok) {
+                    mostrarMensaje('error', 'No se pudo guardar en este navegador (puede estar en modo privado o sin espacio). Inténtalo de nuevo.');
+                    return null;
                 }
+                return confirmarGuardado(datos).then(function () {
+                    mostrarMensaje('ok', 'Cambios guardados en este navegador. Ya se ven en la página pública, pero solo aquí: no están en un servidor, así que otros visitantes y dispositivos no los verán.');
+                });
             })
             .catch(function () {
                 mostrarMensaje('error', 'No se pudieron guardar los cambios. Inténtalo de nuevo.');
@@ -359,5 +404,5 @@
         }
     });
 
-    restablecer();
+    cargarGuardados().then(restablecer);
 })();

@@ -1,0 +1,82 @@
+/* Cultural Males - Estilos del módulo "Galería" del panel
+   Se carga después de admin.css y admin-identidad.css y usa sus variables (--adm-*). */
+
+.adm-gal__pending,
+.adm-gal__grid {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.adm-gal__pending:empty {
+    display: none;
+}
+
+.adm-gal__item {
+    display: grid;
+    gap: 0.75rem;
+    align-content: start;
+    padding: 0.75rem;
+    border: 1px solid var(--adm-border);
+    border-radius: 12px;
+    background: #fff;
+}
+
+.adm-gal__thumb {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: 8px;
+    background: var(--adm-cream);
+    font-size: 0.85rem;
+    color: var(--adm-muted);
+}
+
+.adm-gal__thumb img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.adm-gal__name {
+    font-size: 0.85rem;
+    color: var(--adm-muted);
+    word-break: break-word;
+}
+
+.adm-gal__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.adm-btn--danger {
+    border-color: var(--adm-danger);
+    background: #fff;
+    color: var(--adm-danger);
+}
+
+.adm-btn--danger:hover {
+    background: var(--adm-danger);
+    color: #fff;
+}
+
+@media (min-width: 640px) {
+
+    .adm-gal__pending,
+    .adm-gal__grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1100px) {
+
+    .adm-gal__pending,
+    .adm-gal__grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
