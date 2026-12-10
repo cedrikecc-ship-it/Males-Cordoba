@@ -1,4 +1,5 @@
 
+
 /* Resguardo Indígena de Males - Página de sección (seccion.html) */
 (function () {
     'use strict';
@@ -18,6 +19,14 @@
        ========================================================== */
 
     function obtenerSeccion(tipo) {
+        var gestor = window.GestorContenido;
+
+        // Consultar primero el gestor de contenidos
+        if (gestor && typeof gestor.obtenerSeccion === 'function') {
+            return Promise.resolve(gestor.obtenerSeccion(tipo));
+        }
+
+        // Respaldo: utilizar los datos provisionales originales
         var datos = window.CONTENIDO_PROVISIONAL || {};
         var existe = Object.prototype.hasOwnProperty.call(datos, tipo);
 

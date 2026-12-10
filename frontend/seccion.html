@@ -7,15 +7,17 @@
     <title>Sección | Resguardo Indígena de Males</title>
     <meta name="description" content="Información cultural del Resguardo Indígena de Males.">
     <link rel="stylesheet" href="css/estilos.css">
-    <!-- Orden importante: primero los datos, luego el script que los muestra -->
+
+    <!-- Orden de carga: aplicación, datos iniciales, gestor y presentación -->
     <script src="js/app.js" defer></script>
     <script src="js/contenido-provisional.js" defer></script>
+    <script src="js/gestor-contenido.js" defer></script>
     <script src="js/seccion.js" defer></script>
 </head>
 
 <body>
 
-    <!-- ENCABEZADO (igual que en index.html) -->
+    <!-- ENCABEZADO -->
     <header class="site-header">
         <div class="site-header__inner">
             <a class="brand" href="index.html">
@@ -50,7 +52,7 @@
     </header>
 
     <main>
-        <!-- Título y descripción: los rellena js/seccion.js según ?tipo= de la dirección -->
+        <!-- Título y descripción que carga seccion.js -->
         <section class="page-header">
             <div class="page-header__inner">
                 <h1 class="page-header__title" id="seccion-titulo">Cargando…</h1>
@@ -78,7 +80,7 @@
         </section>
     </main>
 
-    <!-- PIE DE PÁGINA (igual que en index.html) -->
+    <!-- PIE DE PÁGINA -->
     <footer class="site-footer">
         <div class="site-footer__inner">
             <p class="site-footer__name">Resguardo Indígena de Males</p>

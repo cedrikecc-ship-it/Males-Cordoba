@@ -6,15 +6,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
     <title>Panel administrativo | Cultural Males</title>
+
     <link rel="stylesheet" href="css/admin.css">
     <link rel="stylesheet" href="css/admin-identidad.css">
+    <link rel="stylesheet" href="css/admin-paginas.css">
+
+    <script src="js/contenido-provisional.js" defer></script>
+    <script src="js/gestor-contenido.js" defer></script>
     <script src="js/admin.js" defer></script>
     <script src="js/admin-identidad.js" defer></script>
+    <script src="js/admin-paginas.js" defer></script>
 </head>
 
 <body class="adm-body">
 
-    <!-- Iconos reutilizables: se usan con <use href="#i-nombre"> -->
+    <!-- Iconos reutilizables -->
     <svg class="adm-sprite" aria-hidden="true" focusable="false">
         <symbol id="i-home" viewBox="0 0 24 24">
             <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
@@ -96,11 +102,12 @@
     <main class="adm-login" id="adm-login">
         <section class="adm-login__card">
             <div class="adm-login__head">
-                <!-- Logo provisional: reemplazar por el logo definitivo cuando exista -->
                 <div class="adm-logo"><span>Logo</span></div>
                 <h1 class="adm-login__title">Panel administrativo</h1>
-                <p class="adm-login__text">Este es el espacio de gestión del sitio Cultural Males. Ingresa para
-                    administrar sus contenidos.</p>
+                <p class="adm-login__text">
+                    Este es el espacio de gestión del sitio Cultural Males.
+                    Ingresa para administrar sus contenidos.
+                </p>
             </div>
 
             <form id="adm-login-form" novalidate>
@@ -127,11 +134,15 @@
                     <p class="adm-field__error" id="adm-pass-error" hidden></p>
                 </div>
 
-                <button class="adm-btn adm-btn--primary" type="submit">Ingresar</button>
+                <button class="adm-btn adm-btn--primary" type="submit">
+                    Ingresar
+                </button>
             </form>
 
-            <p class="adm-notice">Versión de demostración: el ingreso es simulado y todavía no protege el sitio. La
-                autenticación real se activará más adelante.</p>
+            <p class="adm-notice">
+                Versión de demostración: el ingreso es simulado y todavía no
+                protege el sitio. La autenticación real se activará más adelante.
+            </p>
 
             <div class="adm-center">
                 <a class="adm-link" href="index.html">
@@ -144,7 +155,7 @@
         </section>
     </main>
 
-    <!-- ===== PANEL ===== -->
+    <!-- ===== PANEL ADMINISTRATIVO ===== -->
     <div class="adm-app" id="adm-app" hidden>
 
         <aside class="adm-sidebar" id="adm-sidebar" aria-label="Menú del panel">
@@ -158,48 +169,86 @@
 
             <nav class="adm-nav" aria-label="Módulos">
                 <ul class="adm-nav__list">
-                    <li><button class="adm-nav__item" type="button" data-view="inicio"><svg class="adm-icon"
-                                aria-hidden="true">
+                    <li>
+                        <button class="adm-nav__item" type="button" data-view="inicio">
+                            <svg class="adm-icon" aria-hidden="true">
                                 <use href="#i-home"></use>
-                            </svg><span class="adm-nav__label">Inicio</span></button></li>
-                    <li><button class="adm-nav__item" type="button" data-view="identidad"><svg class="adm-icon"
-                                aria-hidden="true">
+                            </svg>
+                            <span class="adm-nav__label">Inicio</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="adm-nav__item" type="button" data-view="identidad">
+                            <svg class="adm-icon" aria-hidden="true">
                                 <use href="#i-image"></use>
-                            </svg><span class="adm-nav__label">Identidad y portada</span></button></li>
-                    <li><button class="adm-nav__item" type="button" data-view="paginas"><svg class="adm-icon"
-                                aria-hidden="true">
+                            </svg>
+                            <span class="adm-nav__label">Identidad y portada</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="adm-nav__item" type="button" data-view="paginas">
+                            <svg class="adm-icon" aria-hidden="true">
                                 <use href="#i-file"></use>
-                            </svg><span class="adm-nav__label">Páginas</span></button></li>
-                    <li><button class="adm-nav__item" type="button" data-view="galeria"><svg class="adm-icon"
-                                aria-hidden="true">
+                            </svg>
+                            <span class="adm-nav__label">Páginas</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="adm-nav__item" type="button" data-view="galeria">
+                            <svg class="adm-icon" aria-hidden="true">
                                 <use href="#i-camera"></use>
-                            </svg><span class="adm-nav__label">Galería</span></button></li>
-                    <li><button class="adm-nav__item" type="button" data-view="eventos"><svg class="adm-icon"
-                                aria-hidden="true">
+                            </svg>
+                            <span class="adm-nav__label">Galería</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="adm-nav__item" type="button" data-view="eventos">
+                            <svg class="adm-icon" aria-hidden="true">
                                 <use href="#i-calendar"></use>
-                            </svg><span class="adm-nav__label">Eventos</span></button></li>
-                    <li><button class="adm-nav__item" type="button" data-view="redes"><svg class="adm-icon"
-                                aria-hidden="true">
+                            </svg>
+                            <span class="adm-nav__label">Eventos</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="adm-nav__item" type="button" data-view="redes">
+                            <svg class="adm-icon" aria-hidden="true">
                                 <use href="#i-share"></use>
-                            </svg><span class="adm-nav__label">Redes sociales</span></button></li>
-                    <li><button class="adm-nav__item" type="button" data-view="pie"><svg class="adm-icon"
-                                aria-hidden="true">
+                            </svg>
+                            <span class="adm-nav__label">Redes sociales</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="adm-nav__item" type="button" data-view="pie">
+                            <svg class="adm-icon" aria-hidden="true">
                                 <use href="#i-layout"></use>
-                            </svg><span class="adm-nav__label">Pie de página</span></button></li>
-                    <li><button class="adm-nav__item" type="button" data-view="configuracion"><svg class="adm-icon"
-                                aria-hidden="true">
+                            </svg>
+                            <span class="adm-nav__label">Pie de página</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="adm-nav__item" type="button" data-view="configuracion">
+                            <svg class="adm-icon" aria-hidden="true">
                                 <use href="#i-sliders"></use>
-                            </svg><span class="adm-nav__label">Configuración</span></button></li>
+                            </svg>
+                            <span class="adm-nav__label">Configuración</span>
+                        </button>
+                    </li>
                 </ul>
             </nav>
 
             <div class="adm-sidebar__footer">
-                <a class="adm-nav__item" href="index.html"><svg class="adm-icon" aria-hidden="true">
+                <a class="adm-nav__item" href="index.html">
+                    <svg class="adm-icon" aria-hidden="true">
                         <use href="#i-back"></use>
-                    </svg><span class="adm-nav__label">Volver a la página pública</span></a>
-                <button class="adm-nav__item" type="button" id="adm-logout"><svg class="adm-icon" aria-hidden="true">
+                    </svg>
+                    <span class="adm-nav__label">Volver a la página pública</span>
+                </a>
+                <button class="adm-nav__item" type="button" id="adm-logout">
+                    <svg class="adm-icon" aria-hidden="true">
                         <use href="#i-logout"></use>
-                    </svg><span class="adm-nav__label">Cerrar sesión</span></button>
+                    </svg>
+                    <span class="adm-nav__label">Cerrar sesión</span>
+                </button>
             </div>
         </aside>
 
@@ -218,12 +267,15 @@
 
             <main class="adm-content">
 
-                <!-- Vista: Inicio -->
+                <!-- ===== VISTA: INICIO ===== -->
                 <section data-panel="inicio">
                     <div class="adm-welcome">
                         <h2 class="adm-welcome__title">Bienvenido al panel</h2>
-                        <p class="adm-welcome__text">Desde aquí se gestionará el contenido del sitio sin tocar el
-                            código. Esta es una primera versión visual: los módulos se irán activando por etapas.</p>
+                        <p class="adm-welcome__text">
+                            Desde aquí se gestionará el contenido del sitio sin
+                            tocar el código. Esta es una primera versión visual:
+                            los módulos se irán activando por etapas.
+                        </p>
                         <a class="adm-btn adm-btn--light" href="index.html">
                             <svg class="adm-icon" aria-hidden="true">
                                 <use href="#i-back"></use>
@@ -233,6 +285,7 @@
                     </div>
 
                     <h2 class="adm-section-title">Áreas de administración</h2>
+
                     <div class="adm-cards">
                         <button class="adm-card" type="button" data-view="identidad">
                             <span class="adm-card__icon"><svg class="adm-icon" aria-hidden="true">
@@ -242,14 +295,16 @@
                             <span class="adm-card__text">Logo, nombre del sitio e imagen de portada.</span>
                             <span class="adm-tag">Módulo en construcción</span>
                         </button>
+
                         <button class="adm-card" type="button" data-view="paginas">
                             <span class="adm-card__icon"><svg class="adm-icon" aria-hidden="true">
                                     <use href="#i-file"></use>
                                 </svg></span>
                             <span class="adm-card__title">Páginas</span>
                             <span class="adm-card__text">Textos y contenido de las secciones públicas.</span>
-                            <span class="adm-tag">Módulo en construcción</span>
+                            <span class="adm-tag">Módulo de administración</span>
                         </button>
+
                         <button class="adm-card" type="button" data-view="galeria">
                             <span class="adm-card__icon"><svg class="adm-icon" aria-hidden="true">
                                     <use href="#i-camera"></use>
@@ -258,6 +313,7 @@
                             <span class="adm-card__text">Fotografías y videos autorizados.</span>
                             <span class="adm-tag">Módulo en construcción</span>
                         </button>
+
                         <button class="adm-card" type="button" data-view="eventos">
                             <span class="adm-card__icon"><svg class="adm-icon" aria-hidden="true">
                                     <use href="#i-calendar"></use>
@@ -266,6 +322,7 @@
                             <span class="adm-card__text">Crear, editar y publicar eventos.</span>
                             <span class="adm-tag">Módulo en construcción</span>
                         </button>
+
                         <button class="adm-card" type="button" data-view="redes">
                             <span class="adm-card__icon"><svg class="adm-icon" aria-hidden="true">
                                     <use href="#i-share"></use>
@@ -274,6 +331,7 @@
                             <span class="adm-card__text">Enlaces a las redes del sitio.</span>
                             <span class="adm-tag">Módulo en construcción</span>
                         </button>
+
                         <button class="adm-card" type="button" data-view="pie">
                             <span class="adm-card__icon"><svg class="adm-icon" aria-hidden="true">
                                     <use href="#i-layout"></use>
@@ -282,6 +340,7 @@
                             <span class="adm-card__text">Texto y enlaces del final del sitio.</span>
                             <span class="adm-tag">Módulo en construcción</span>
                         </button>
+
                         <button class="adm-card" type="button" data-view="configuracion">
                             <span class="adm-card__icon"><svg class="adm-icon" aria-hidden="true">
                                     <use href="#i-sliders"></use>
@@ -293,22 +352,25 @@
                     </div>
                 </section>
 
-                <!-- Módulo: Identidad y portada (interfaz y vista previa; todavía no guarda datos) -->
+                <!-- ===== MÓDULO: IDENTIDAD Y PORTADA ===== -->
                 <section data-panel="identidad" hidden>
                     <p class="adm-banner" role="note">
                         <strong>Esta pantalla todavía no guarda cambios.</strong>
-                        Puedes llenar el formulario y ver cómo quedaría la portada, pero nada se publica hasta que se
-                        conecte el servidor.
+                        Puedes llenar el formulario y ver cómo quedaría la portada,
+                        pero nada se publica hasta que se conecte el servidor.
                     </p>
 
                     <form class="adm-form" id="adm-id-form" novalidate>
+
                         <section class="adm-form__card" aria-labelledby="adm-id-logo-titulo">
                             <h2 class="adm-form__title" id="adm-id-logo-titulo">Logo del sitio</h2>
+
                             <div class="adm-uploader" data-imagen="logo">
                                 <div class="adm-uploader__preview adm-uploader__preview--logo">
                                     <span class="adm-uploader__empty">Sin imagen</span>
                                     <img class="adm-uploader__img" alt="" hidden>
                                 </div>
+
                                 <div class="adm-uploader__body">
                                     <p class="adm-uploader__meta" aria-live="polite"></p>
                                     <div class="adm-uploader__actions">
@@ -316,24 +378,30 @@
                                             accept="image/png,image/jpeg,image/webp">
                                         <label class="adm-btn adm-btn--outline" for="adm-id-logo-file">Elegir
                                             imagen</label>
-                                        <button class="adm-btn adm-btn--ghost" type="button" data-quitar hidden>Quitar
-                                            imagen nueva</button>
+                                        <button class="adm-btn adm-btn--ghost" type="button" data-quitar hidden>
+                                            Quitar imagen nueva
+                                        </button>
                                     </div>
-                                    <p class="adm-field__note">PNG, JPG o WebP · máximo 2 MB · se muestra dentro de un
-                                        círculo, así que conviene una imagen cuadrada. Si no eliges una, se mantiene la
-                                        actual.</p>
+                                    <p class="adm-field__note">
+                                        PNG, JPG o WebP · máximo 2 MB · se muestra dentro
+                                        de un círculo, así que conviene una imagen cuadrada.
+                                        Si no eliges una, se mantiene la actual.
+                                    </p>
                                     <p class="adm-field__note adm-field__note--warn" hidden></p>
                                     <p class="adm-field__error" hidden></p>
                                 </div>
                             </div>
                         </section>
+
                         <section class="adm-form__card" aria-labelledby="adm-id-portada-titulo">
                             <h2 class="adm-form__title" id="adm-id-portada-titulo">Fotografía de portada</h2>
+
                             <div class="adm-uploader" data-imagen="portada">
                                 <div class="adm-uploader__preview adm-uploader__preview--cover">
                                     <span class="adm-uploader__empty">Sin imagen</span>
                                     <img class="adm-uploader__img" alt="" hidden>
                                 </div>
+
                                 <div class="adm-uploader__body">
                                     <p class="adm-uploader__meta" aria-live="polite"></p>
                                     <div class="adm-uploader__actions">
@@ -341,11 +409,15 @@
                                             accept="image/png,image/jpeg,image/webp">
                                         <label class="adm-btn adm-btn--outline" for="adm-id-portada-file">Elegir
                                             imagen</label>
-                                        <button class="adm-btn adm-btn--ghost" type="button" data-quitar hidden>Quitar
-                                            imagen nueva</button>
+                                        <button class="adm-btn adm-btn--ghost" type="button" data-quitar hidden>
+                                            Quitar imagen nueva
+                                        </button>
                                     </div>
-                                    <p class="adm-field__note">PNG, JPG o WebP · máximo 5 MB · recomendado: al menos
-                                        1600 px de ancho. Si no eliges una, se mantiene la actual.</p>
+                                    <p class="adm-field__note">
+                                        PNG, JPG o WebP · máximo 5 MB · recomendado:
+                                        al menos 1600 px de ancho. Si no eliges una,
+                                        se mantiene la actual.
+                                    </p>
                                     <p class="adm-field__note adm-field__note--warn" hidden></p>
                                     <p class="adm-field__error" hidden></p>
                                 </div>
@@ -381,22 +453,30 @@
                         <div class="adm-alert" id="adm-id-message" role="status" aria-live="polite" hidden></div>
 
                         <div class="adm-form__actions">
-                            <button class="adm-btn adm-btn--outline" type="button"
-                                id="adm-id-preview-btn">Previsualizar</button>
-                            <button class="adm-btn adm-btn--ghost" type="button" id="adm-id-cancel">Cancelar</button>
-                            <button class="adm-btn adm-btn--primary" type="submit" id="adm-id-save">Guardar
-                                cambios</button>
+                            <button class="adm-btn adm-btn--outline" type="button" id="adm-id-preview-btn">
+                                Previsualizar
+                            </button>
+                            <button class="adm-btn adm-btn--ghost" type="button" id="adm-id-cancel">
+                                Cancelar
+                            </button>
+                            <button class="adm-btn adm-btn--primary" type="submit" id="adm-id-save">
+                                Guardar cambios
+                            </button>
                         </div>
                     </form>
 
                     <section class="adm-prev" id="adm-id-prev" aria-labelledby="adm-id-prev-heading" hidden>
                         <h2 class="adm-form__title" id="adm-id-prev-heading">Vista previa de la portada</h2>
-                        <p class="adm-field__note">Así se vería la portada con los datos del formulario. Es solo una
-                            vista previa: no se ha guardado ni publicado nada.</p>
+                        <p class="adm-field__note">
+                            Así se vería la portada con los datos del formulario.
+                            Es solo una vista previa: no se ha guardado ni publicado nada.
+                        </p>
                         <div class="adm-prev__frame">
                             <div class="adm-prev__bar">
-                                <span class="adm-prev__logo" id="adm-id-prev-logo"><span>Logo</span><img alt=""
-                                        hidden></span>
+                                <span class="adm-prev__logo" id="adm-id-prev-logo">
+                                    <span>Logo</span>
+                                    <img alt="" hidden>
+                                </span>
                                 <span>Resguardo Indígena de Males</span>
                             </div>
                             <div class="adm-prev__hero" id="adm-id-prev-hero">
@@ -410,16 +490,194 @@
                     </section>
                 </section>
 
-                <!-- Vista compartida por todos los módulos que aún no existen -->
+                <!-- ===== MÓDULO: PÁGINAS ===== -->
+                <section data-panel="paginas" hidden>
+
+                    <div class="adm-paginas">
+
+                        <div class="adm-paginas__intro">
+                            <h2 class="adm-section-title">Administración de páginas</h2>
+                            <p>
+                                Desde este módulo puedes administrar los textos y
+                                elementos de las secciones principales del sitio Cultural Males.
+                            </p>
+                            <p class="adm-banner" role="note">
+                                Los cambios se guardan en el almacenamiento local de
+                                este navegador. Todavía no se publican para otros visitantes.
+                            </p>
+                        </div>
+
+                        <!-- Selección de sección -->
+                        <section class="adm-form__card">
+                            <div class="adm-field">
+                                <label class="adm-field__label" for="adm-paginas-seccion">
+                                    Seleccionar sección
+                                </label>
+                                <select class="adm-input" id="adm-paginas-seccion">
+                                    <option value="cultura">Cultura</option>
+                                    <option value="comidas">Comidas</option>
+                                    <option value="lugares">Lugares</option>
+                                    <option value="tradiciones">Tradiciones</option>
+                                    <option value="historia">Historia</option>
+                                </select>
+                            </div>
+                        </section>
+
+                        <!-- Información general -->
+                        <section class="adm-form__card">
+                            <h3 class="adm-form__title">Información de la sección</h3>
+
+                            <form id="adm-paginas-form" novalidate>
+                                <div class="adm-field">
+                                    <label class="adm-field__label" for="adm-paginas-titulo">
+                                        Título de la sección
+                                    </label>
+                                    <input class="adm-input" id="adm-paginas-titulo" type="text" maxlength="100"
+                                        required>
+                                </div>
+
+                                <div class="adm-field">
+                                    <label class="adm-field__label" for="adm-paginas-descripcion">
+                                        Descripción
+                                    </label>
+                                    <textarea class="adm-input adm-textarea" id="adm-paginas-descripcion" rows="4"
+                                        maxlength="500" required></textarea>
+                                </div>
+
+                                <button class="adm-btn adm-btn--primary" type="submit">
+                                    Guardar información de la sección
+                                </button>
+                            </form>
+                        </section>
+
+                        <!-- Lista de elementos -->
+                        <section class="adm-form__card">
+                            <div class="adm-paginas__heading">
+                                <div>
+                                    <h3 class="adm-form__title">Elementos de contenido</h3>
+                                    <p class="adm-field__note">
+                                        Agrega, modifica, ordena y controla la publicación
+                                        de los elementos de esta sección.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div id="adm-paginas-elementos" class="adm-paginas__elementos" aria-live="polite">
+                            </div>
+
+                            <p id="adm-paginas-vacio" class="adm-field__note" hidden>
+                                Esta sección todavía no tiene elementos.
+                            </p>
+                        </section>
+
+                        <!-- Formulario de elementos -->
+                        <section class="adm-form__card" id="adm-paginas-editor">
+
+                            <h3 class="adm-form__title" id="adm-paginas-editor-titulo">
+                                Agregar elemento
+                            </h3>
+
+                            <form id="adm-paginas-elemento-form" novalidate>
+
+                                <div class="adm-field">
+                                    <label class="adm-field__label" for="adm-paginas-elemento-titulo">
+                                        Título del elemento
+                                    </label>
+                                    <input class="adm-input" id="adm-paginas-elemento-titulo" type="text"
+                                        maxlength="100" required>
+                                </div>
+
+                                <div class="adm-field">
+                                    <label class="adm-field__label" for="adm-paginas-elemento-texto">
+                                        Descripción o contenido
+                                    </label>
+                                    <textarea class="adm-input adm-textarea" id="adm-paginas-elemento-texto" rows="5"
+                                        maxlength="2000" required></textarea>
+                                </div>
+
+                                <!-- Selección de imagen -->
+                                <div class="adm-field">
+                                    <label class="adm-field__label" for="adm-paginas-archivo-imagen">
+                                        Seleccionar fotografía
+                                    </label>
+
+                                    <input class="adm-input" id="adm-paginas-archivo-imagen" type="file"
+                                        accept="image/jpeg,image/png,image/webp">
+
+                                    <!-- Aquí se conserva la imagen como dato -->
+                                    <input id="adm-paginas-elemento-imagen" type="hidden">
+
+                                    <p class="adm-field__note">
+                                        Selecciona una fotografía JPG, PNG o WebP
+                                        desde tu computador. Se optimizará antes de guardarla.
+                                    </p>
+
+                                    <!-- Vista previa -->
+                                    <div id="adm-paginas-imagen-preview" hidden>
+                                        <img id="adm-paginas-imagen-preview-img"
+                                            alt="Vista previa de la fotografía seleccionada"
+                                            style="display:block;max-width:100%;max-height:220px;object-fit:contain;border-radius:8px;margin-top:12px;">
+
+                                        <button class="adm-btn adm-btn--ghost" id="adm-paginas-imagen-quitar"
+                                            type="button">
+                                            Quitar fotografía
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="adm-field">
+                                    <label class="adm-field__label" for="adm-paginas-elemento-orden">
+                                        Orden de aparición
+                                    </label>
+                                    <input class="adm-input" id="adm-paginas-elemento-orden" type="number" min="1"
+                                        step="1" value="1" required>
+                                </div>
+
+                                <div class="adm-field">
+                                    <label class="adm-field__label" for="adm-paginas-elemento-publicado">
+                                        <input id="adm-paginas-elemento-publicado" type="checkbox" checked>
+                                        Publicar este elemento
+                                    </label>
+                                </div>
+
+                                <div class="adm-alert" id="adm-paginas-mensaje" role="status" aria-live="polite" hidden>
+                                </div>
+
+                                <div class="adm-form__actions">
+                                    <button class="adm-btn adm-btn--primary" type="submit"
+                                        id="adm-paginas-elemento-guardar">
+                                        Agregar elemento
+                                    </button>
+
+                                    <button class="adm-btn adm-btn--ghost" type="button"
+                                        id="adm-paginas-elemento-cancelar">
+                                        Cancelar
+                                    </button>
+                                </div>
+                            </form>
+                        </section>
+
+                        <p class="adm-field__note">
+                            Recuerda que la información cultural debe ser revisada
+                            y validada antes de publicarse como contenido oficial.
+                        </p>
+
+                    </div>
+                </section>
+
+                <!-- ===== MÓDULOS PENDIENTES ===== -->
                 <section data-panel="construccion" hidden>
                     <div class="adm-construction">
-                        <span class="adm-card__icon"><svg class="adm-icon" aria-hidden="true">
+                        <span class="adm-card__icon">
+                            <svg class="adm-icon" aria-hidden="true">
                                 <use href="#i-tool"></use>
-                            </svg></span>
+                            </svg>
+                        </span>
                         <h2 class="adm-construction__title">Módulo en construcción</h2>
                         <p class="adm-construction__text" id="adm-construction-text"></p>
-                        <button class="adm-btn adm-btn--outline" type="button" data-view="inicio">Volver al inicio del
-                            panel</button>
+                        <button class="adm-btn adm-btn--outline" type="button" data-view="inicio">
+                            Volver al inicio del panel
+                        </button>
                     </div>
                 </section>
 
