@@ -6,20 +6,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Sección | Resguardo Indígena de Males</title>
     <meta name="description" content="Información cultural del Resguardo Indígena de Males.">
+
     <link rel="stylesheet" href="css/estilos.css">
     <link rel="stylesheet" href="css/galeria.css">
-    <!-- Orden importante: primero los datos, luego el script que los muestra -->
+
+    <!-- Orden de carga: aplicación, datos, gestor y presentación -->
     <script src="js/app.js" defer></script>
     <script src="js/almacen.js" defer></script>
     <script src="js/publico.js" defer></script>
     <script src="js/contenido-provisional.js" defer></script>
+    <script src="js/gestor-contenido.js" defer></script>
     <script src="js/seccion.js" defer></script>
     <script src="js/galeria-publica.js" defer></script>
 </head>
 
 <body>
 
-    <!-- ENCABEZADO (igual que en index.html) -->
+    <!-- ENCABEZADO -->
     <header class="site-header">
         <div class="site-header__inner">
             <a class="brand" href="index.html">
@@ -47,14 +50,18 @@
                     <li><a class="main-nav__link" href="seccion.html?tipo=historia">Historia</a></li>
                     <li><a class="main-nav__link" href="seccion.html?tipo=galeria">Galería</a></li>
                     <li><a class="main-nav__link" href="seccion.html?tipo=eventos">Eventos</a></li>
-                    <li><a class="main-nav__link main-nav__link--admin" href="admin.html">Acceso administrativo</a></li>
+                    <li>
+                        <a class="main-nav__link main-nav__link--admin" href="admin.html">
+                            Acceso administrativo
+                        </a>
+                    </li>
                 </ul>
             </nav>
         </div>
     </header>
 
     <main>
-        <!-- Título y descripción: los rellena js/seccion.js según ?tipo= de la dirección -->
+        <!-- Título y descripción que carga seccion.js -->
         <section class="page-header">
             <div class="page-header__inner">
                 <h1 class="page-header__title" id="seccion-titulo">Cargando…</h1>
@@ -74,20 +81,25 @@
                 <p class="empty-state" id="seccion-mensaje" hidden></p>
 
                 <noscript>
-                    <p class="empty-state">Esta página necesita JavaScript para mostrar su contenido.</p>
+                    <p class="empty-state">
+                        Esta página necesita JavaScript para mostrar su contenido.
+                    </p>
                 </noscript>
 
-                <a class="btn btn--outline section-page__back" href="index.html">Volver al inicio</a>
+                <a class="btn btn--outline section-page__back" href="index.html">
+                    Volver al inicio
+                </a>
             </div>
         </section>
     </main>
 
-    <!-- PIE DE PÁGINA (igual que en index.html) -->
+    <!-- PIE DE PÁGINA -->
     <footer class="site-footer">
         <div class="site-footer__inner">
             <p class="site-footer__name">Resguardo Indígena de Males</p>
-            <p class="site-footer__copy">© 2026 Resguardo Indígena de Males. Información de derechos de autor
-                provisional.</p>
+            <p class="site-footer__copy">
+                © 2026 Resguardo Indígena de Males. Información de derechos de autor provisional.
+            </p>
             <a class="site-footer__admin" href="admin.html">Acceso administrativo</a>
         </div>
     </footer>

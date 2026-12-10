@@ -1,0 +1,268 @@
+﻿/* Cultural Males - Estilos del módulo Páginas */
+
+.adm-paginas {
+    display: grid;
+    gap: 24px;
+}
+
+.adm-paginas__intro {
+    color: var(--adm-muted);
+    line-height: 1.6;
+    margin: 0;
+}
+
+.adm-paginas__selector {
+    display: grid;
+    gap: 8px;
+    max-width: 420px;
+}
+
+.adm-paginas__selector label {
+    color: var(--adm-ink);
+    font-weight: 600;
+}
+
+.adm-paginas__selector select {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid var(--adm-border);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--adm-ink);
+    font: inherit;
+}
+
+.adm-paginas__selector select:focus,
+.adm-paginas input:focus,
+.adm-paginas textarea:focus {
+    outline: 2px solid var(--adm-green-500);
+    outline-offset: 2px;
+}
+
+.adm-paginas__grupo {
+    display: grid;
+    gap: 16px;
+}
+
+.adm-paginas__cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.adm-paginas__cabecera h3 {
+    margin: 0;
+    color: var(--adm-ink);
+}
+
+.adm-paginas__formulario {
+    display: grid;
+    gap: 16px;
+    padding: 20px;
+    border: 1px solid var(--adm-border);
+    border-radius: 12px;
+    background: #fff;
+}
+
+.adm-paginas__campo {
+    display: grid;
+    gap: 7px;
+}
+
+.adm-paginas__campo label {
+    color: var(--adm-ink);
+    font-weight: 600;
+}
+
+.adm-paginas__campo input,
+.adm-paginas__campo textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px 12px;
+    border: 1px solid var(--adm-border);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--adm-ink);
+    font: inherit;
+}
+
+.adm-paginas__campo textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.adm-paginas__campo small {
+    color: var(--adm-muted);
+    line-height: 1.5;
+}
+
+.adm-paginas__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.adm-paginas__lista {
+    display: grid;
+    gap: 14px;
+}
+
+.adm-paginas-elemento {
+    display: grid;
+    gap: 12px;
+    padding: 18px;
+    border: 1px solid var(--adm-border);
+    border-radius: 12px;
+    background: #fff;
+}
+
+.adm-paginas-elemento__encabezado {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.adm-paginas-elemento__titulo {
+    margin: 0;
+    color: var(--adm-green-900);
+    font-size: 1rem;
+}
+
+.adm-paginas-elemento__texto {
+    margin: 0;
+    color: var(--adm-muted);
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.adm-paginas-elemento__orden {
+    color: var(--adm-muted);
+    font-size: 0.82rem;
+}
+
+.adm-paginas-elemento__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid var(--adm-border);
+}
+
+.adm-paginas-estado {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.adm-paginas-estado--publicado {
+    background: #e5f3e9;
+    color: #24633b;
+}
+
+.adm-paginas-estado--oculto {
+    background: #f1eee8;
+    color: #74644f;
+}
+
+.adm-paginas-mensaje {
+    display: none;
+    padding: 12px 14px;
+    border-radius: 8px;
+    line-height: 1.5;
+}
+
+.adm-paginas-mensaje:not(:empty) {
+    display: block;
+}
+
+.adm-paginas-mensaje--exito {
+    background: #e5f3e9;
+    color: #24633b;
+}
+
+.adm-paginas-mensaje--error {
+    background: #fbe9e7;
+    color: #a52d25;
+}
+
+.adm-paginas-vacio {
+    padding: 22px;
+    border: 1px dashed var(--adm-border);
+    border-radius: 10px;
+    color: var(--adm-muted);
+    text-align: center;
+}
+
+.adm-paginas__editor {
+    display: grid;
+    gap: 16px;
+    padding: 20px;
+    border: 1px solid var(--adm-border);
+    border-radius: 12px;
+    background: var(--adm-cream);
+}
+
+.adm-paginas__editor h3 {
+    margin: 0;
+    color: var(--adm-green-900);
+}
+
+.adm-paginas__publicado {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--adm-ink);
+}
+
+.adm-paginas__publicado input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--adm-green-700);
+}
+
+.adm-paginas .adm-btn--danger {
+    border: 1px solid #d9a19c;
+    background: #fff;
+    color: #a52d25;
+}
+
+.adm-paginas .adm-btn--danger:hover {
+    background: #fbe9e7;
+}
+
+@media (min-width: 700px) {
+    .adm-paginas__formulario {
+        padding: 24px;
+    }
+
+    .adm-paginas__lista {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .adm-paginas-elemento {
+        align-content: start;
+    }
+}
+
+@media (max-width: 480px) {
+    .adm-paginas__formulario,
+    .adm-paginas__editor {
+        padding: 15px;
+    }
+
+    .adm-paginas-elemento {
+        padding: 14px;
+    }
+
+    .adm-paginas-elemento__acciones .adm-btn {
+        flex: 1 1 auto;
+    }
+}
